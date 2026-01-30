@@ -1,5 +1,5 @@
-import { Form } from "./components/form/form.js";
-import { Field } from "./components/inputField/fieldTypes.js";
+import { Form, formState } from "./components/form/form.js";
+import { Field } from "./components/inputFieldBuilder/fieldTypes.js";
 
 const root = document.getElementById("app");
 if (!root) throw new Error("Root element not found");

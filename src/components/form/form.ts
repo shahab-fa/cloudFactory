@@ -1,5 +1,5 @@
-import { InputFieldBuilder } from "../inputField/inputField.js";
-import { Field } from "../inputField/fieldTypes.js";
+import { InputFieldBuilder } from "../inputFieldBuilder/inputFieldBuilder.js";
+import { Field } from "../inputFieldBuilder/fieldTypes.js";
 import { useForm } from "../../hooks/useForm.js";
 
 export const formState = useForm<Field[]>();
