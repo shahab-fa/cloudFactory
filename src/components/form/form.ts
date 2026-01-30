@@ -1,5 +1,8 @@
 import { InputFieldBuilder } from "../inputField/inputField.js";
 import { Field } from "../inputField/fieldTypes.js";
+import { useForm } from "../../hooks/useForm.js";
+
+export const formState = useForm<Field[]>();
 
 export class Form {
   private inputFieldBuilder: InputFieldBuilder;
@@ -19,6 +22,10 @@ export class Form {
       initialFields,
     );
 
+    this.inputFieldBuilder.onChange((fields) => {
+      formState.setState(fields);
+    });
+
     this.submitButton = document.createElement("button");
     this.submitButton.textContent = "Export Form";
     this.submitButton.type = "button";
@@ -30,7 +37,7 @@ export class Form {
 
   private handleSubmit(): void {
     const fields = this.inputFieldBuilder.getValue();
-    console.log("Form submitted! Current fields:", fields);
+    formState.setState(fields);
   }
 
   // ---------- Public API ----------

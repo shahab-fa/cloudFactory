@@ -6,6 +6,7 @@ import { createButton } from "../../shared/ui/button.js";
 
 export class InputFieldBuilder {
   private tree: FieldTree;
+  private onChangeCallbacks: ((fields: Field[]) => void)[] = [];
 
   constructor(
     private root: HTMLElement,
@@ -18,6 +19,11 @@ export class InputFieldBuilder {
   // ---------- Public API ----------
   public getValue(): Field[] {
     return this.tree.getValue();
+  }
+
+  // ---------- Subscribe to changes in the field structure ----------
+  public onChange(callback: (fields: Field[]) => void) {
+    this.onChangeCallbacks.push(callback);
   }
 
   // ---------- Rendering Root ----------
@@ -34,7 +40,13 @@ export class InputFieldBuilder {
     container.appendChild(this.createAddButtons(this.tree.fields));
 
     this.root.appendChild(container);
+    this.triggerChange();
   };
+
+  private triggerChange() {
+    const fields = this.getValue();
+    this.onChangeCallbacks.forEach((fn) => fn(fields));
+  }
 
   // ---------- Field Renderer Binding ----------
   private renderFieldBound = (
