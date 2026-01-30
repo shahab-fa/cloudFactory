@@ -2,9 +2,9 @@ import { InputFieldBuilder } from "../inputFieldBuilder/inputFieldBuilder.js";
 import { Field } from "../inputFieldBuilder/fieldTypes.js";
 import { useForm } from "../../hooks/useForm.js";
 
-export const formState = useForm<Field[]>();
+export const formBuilderState = useForm<Field[]>();
 
-export class Form {
+export class FormBuilder {
   private inputFieldBuilder: InputFieldBuilder;
   private submitButton: HTMLButtonElement;
 
@@ -13,7 +13,7 @@ export class Form {
     initialFields: Field[] = [],
   ) {
     const header = document.createElement("h2");
-    header.textContent = "Build Your Form By Adding Fields Below";
+    header.textContent = "Build Your FormBuilder By Adding Fields Below";
     this.container.appendChild(header);
 
     const inputContainer = document.createElement("div");
@@ -26,11 +26,11 @@ export class Form {
     );
 
     this.inputFieldBuilder.onChange((fields) => {
-      formState.setState(fields);
+      formBuilderState.setState(fields);
     });
 
     this.submitButton = document.createElement("button");
-    this.submitButton.textContent = "Export Form";
+    this.submitButton.textContent = "Export FormBuilder";
     this.submitButton.type = "button";
     this.submitButton.style.marginTop = "12px";
     this.submitButton.onclick = () => this.handleSubmit();
@@ -40,7 +40,7 @@ export class Form {
 
   private handleSubmit(): void {
     const fields = this.inputFieldBuilder.getValue();
-    formState.setState(fields);
+    formBuilderState.setState(fields);
   }
 
   // ---------- Public API ----------

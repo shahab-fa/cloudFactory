@@ -1,4 +1,7 @@
-import { Form, formState } from "./components/form/form.js";
+import {
+  FormBuilder,
+  formBuilderState,
+} from "./components/formBuilder/formBuilder.js";
 import { Field } from "./components/inputFieldBuilder/fieldTypes.js";
 
 const root = document.getElementById("app");
