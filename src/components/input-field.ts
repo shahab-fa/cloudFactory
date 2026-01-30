@@ -43,7 +43,7 @@ export class InputFieldBuilder {
   private render() {
     this.root.innerHTML = "";
     const container = document.createElement("div");
-    container.className = "ifb-root";
+    //container.className = "ifb-root";
 
     container.appendChild(this.renderFieldList(this.fields));
     container.appendChild(this.createAddButtons(this.fields));
