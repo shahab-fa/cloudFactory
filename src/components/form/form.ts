@@ -15,6 +15,10 @@ export class Form {
     const inputContainer = document.createElement("div");
     inputContainer.style.marginTop = "16px";
 
+    const header = document.createElement("h2");
+    header.textContent = "Build Your Form";
+    inputContainer.appendChild(header);
+
     this.container.appendChild(inputContainer);
 
     this.inputFieldBuilder = new InputFieldBuilder(
