@@ -6,7 +6,8 @@ export const formBuilderState = useForm<Field[]>();
 
 export class FormBuilder {
   private inputFieldBuilder: InputFieldBuilder;
-  private submitButton: HTMLButtonElement;
+  private updateButton: HTMLButtonElement;
+  private exportButton: HTMLButtonElement;
 
   constructor(
     private container: HTMLElement,
@@ -32,18 +33,32 @@ export class FormBuilder {
       formBuilderState.setState(fields);
     });
 
-    this.submitButton = document.createElement("button");
-    this.submitButton.textContent = "Export Form Configuration";
-    this.submitButton.type = "button";
-    this.submitButton.style.marginTop = "12px";
-    this.submitButton.onclick = () => this.handleSubmit();
+    this.updateButton = document.createElement("button");
+    this.updateButton.textContent = "Update Preview";
+    this.updateButton.type = "button";
+    this.updateButton.style.marginTop = "12px";
+    this.updateButton.onclick = () => this.handleUpdate();
 
-    this.container.appendChild(this.submitButton);
+    this.exportButton = document.createElement("button");
+    this.exportButton.textContent = "Export JSON";
+    this.exportButton.type = "button";
+    this.exportButton.style.marginTop = "12px";
+    this.exportButton.style.marginLeft = "8px";
+    this.exportButton.onclick = () => this.handleExport;
+
+    this.container.appendChild(this.updateButton);
+    this.container.appendChild(this.exportButton);
   }
 
-  private handleSubmit(): void {
+  private handleUpdate(): void {
     const fields = this.inputFieldBuilder.getValue();
     formBuilderState.setState(fields);
+  }
+
+  private handleExport(): void {
+    const fields = this.inputFieldBuilder.getValue();
+    const json = JSON.stringify(fields, null, 2);
+    alert("Form Configuration JSON:\n" + json);
   }
 
   // ---------- Public API ----------
