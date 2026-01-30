@@ -1,0 +1,40 @@
+import { InputFieldBuilder } from "../inputField/inputField.js";
+import { Field } from "../inputField/fieldTypes.js";
+
+export class Form {
+  private inputFieldBuilder: InputFieldBuilder;
+  private submitButton: HTMLButtonElement;
+
+  constructor(
+    private container: HTMLElement,
+    initialFields: Field[] = [],
+  ) {
+    const inputContainer = document.createElement("div");
+    inputContainer.style.marginTop = "16px";
+
+    this.container.appendChild(inputContainer);
+
+    this.inputFieldBuilder = new InputFieldBuilder(
+      inputContainer,
+      initialFields,
+    );
+
+    this.submitButton = document.createElement("button");
+    this.submitButton.textContent = "Export Form";
+    this.submitButton.type = "button";
+    this.submitButton.style.marginTop = "12px";
+    this.submitButton.onclick = () => this.handleSubmit();
+
+    this.container.appendChild(this.submitButton);
+  }
+
+  private handleSubmit(): void {
+    const fields = this.inputFieldBuilder.getValue();
+    console.log("Form submitted! Current fields:", fields);
+  }
+
+  // ---------- Public API ----------
+  public getFields(): Field[] {
+    return this.inputFieldBuilder.getValue();
+  }
+}

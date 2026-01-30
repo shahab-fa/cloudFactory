@@ -1,17 +1,9 @@
-import { InputFieldBuilder } from "./components/inputField/inputField.js";
+import { Form } from "./components/form/form.js";
+import { Field } from "./components/inputField/fieldTypes.js";
 
-const root = document.getElementById("app")!;
+const root = document.getElementById("app");
+if (!root) throw new Error("Root element not found");
 
-const builder = new InputFieldBuilder(root, [
-  {
-    id: crypto.randomUUID(),
-    type: "group",
-    label: "User Info",
-    required: false,
-    children: [],
-  },
-]);
+const initialFields: Field[] = [];
 
-// Expose for debugging in console
-// @ts-ignore
-window.builder = builder;
+new Form(root, initialFields);
