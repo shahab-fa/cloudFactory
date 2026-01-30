@@ -1,4 +1,4 @@
-import { InputFieldBuilder, Field } from "./components/input-field.js";
+import { InputFieldBuilder } from "./components/inputField/inputField.js";
 
 const root = document.getElementById("app")!;
 
