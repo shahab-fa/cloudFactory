@@ -13,7 +13,7 @@ export class Form {
     initialFields: Field[] = [],
   ) {
     const header = document.createElement("h2");
-    header.textContent = "Build Your Form";
+    header.textContent = "Build Your Form By Adding Fields Below";
     this.container.appendChild(header);
 
     const inputContainer = document.createElement("div");
