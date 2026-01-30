@@ -56,7 +56,7 @@ export class FormVisualizer {
     this.container.innerHTML = "";
     this.container.style.border = "1px solid #ccc";
     this.container.style.marginTop = "16px";
-    this.container.style.padding = "0 16px";
+    this.container.style.padding = "0 16px 16px 16px";
     this.container.style.borderRadius = "4px";
     this.container.style.backgroundColor = "#f9f9f9";
     this.container.appendChild(header);

@@ -18,6 +18,7 @@ export function renderField(
   const fieldEl = document.createElement("div");
   fieldEl.className = "ifb-field";
   fieldEl.style.border = "1px solid #ccc";
+  fieldEl.style.borderRadius = "4px";
   fieldEl.style.padding = "8px";
   fieldEl.style.margin = "6px 0";
 

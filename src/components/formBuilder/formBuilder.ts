@@ -13,8 +13,11 @@ export class FormBuilder {
     initialFields: Field[] = [],
   ) {
     const header = document.createElement("h2");
-    header.textContent = "Build Your FormBuilder By Adding Fields Below";
+    header.textContent = "Creation Panel";
     this.container.appendChild(header);
+    this.container.style.border = "1px solid #ccc";
+    this.container.style.padding = "0 16px 16px 16px";
+    this.container.style.borderRadius = "4px";
 
     const inputContainer = document.createElement("div");
     inputContainer.style.marginTop = "16px";
@@ -30,7 +33,7 @@ export class FormBuilder {
     });
 
     this.submitButton = document.createElement("button");
-    this.submitButton.textContent = "Export FormBuilder";
+    this.submitButton.textContent = "Export Form Configuration";
     this.submitButton.type = "button";
     this.submitButton.style.marginTop = "12px";
     this.submitButton.onclick = () => this.handleSubmit();
