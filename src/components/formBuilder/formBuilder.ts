@@ -13,7 +13,7 @@ export class FormBuilder {
     initialFields: Field[] = [],
   ) {
     const header = document.createElement("h2");
-    header.textContent = "Creation Panel";
+    header.textContent = "Construction Panel";
     this.container.appendChild(header);
     this.container.style.border = "1px solid #ccc";
     this.container.style.padding = "0 16px 16px 16px";

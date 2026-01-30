@@ -14,7 +14,7 @@ export class FormVisualizer {
     if (field.type === "group") {
       const fieldset = document.createElement("fieldset");
       const legend = document.createElement("legend");
-      legend.textContent = field.label + (field.required ? " *" : "");
+      legend.textContent = field.label || "New Group";
       fieldset.appendChild(legend);
 
       field.children.forEach((child) => {
@@ -29,7 +29,8 @@ export class FormVisualizer {
 
       const label = document.createElement("label");
       label.htmlFor = field.id;
-      label.textContent = field.label + (field.required ? " *" : "");
+      label.textContent =
+        (field.label || "New Field") + (field.required ? " *" : "");
       wrapper.appendChild(label);
 
       const input = document.createElement("input");
