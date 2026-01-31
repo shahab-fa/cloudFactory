@@ -1,4 +1,5 @@
 import { InputFieldBuilder } from "../inputFieldBuilder/inputFieldBuilder.js";
+import { showDialog } from "../dialog/dialog.js";
 import { Field } from "../inputFieldBuilder/fieldTypes.js";
 import { useForm } from "../../hooks/useForm.js";
 import { createButton } from "../../shared/ui/button.js";
@@ -60,7 +61,7 @@ export class FormBuilder {
 
   private handleExport() {
     const json = JSON.stringify(this.getFieldsAndSync(), null, 2);
-    alert("Form Configuration JSON:\n" + json);
+    showDialog("Form Configuration JSON", json);
   }
 
   public getFields(): Field[] {
