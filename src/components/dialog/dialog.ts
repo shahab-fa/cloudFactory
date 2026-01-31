@@ -37,7 +37,7 @@ export function showDialog(title: string, text: string) {
     overflowY: "auto",
     border: "1px solid #ccc",
     padding: "10px",
-    borderRadius: "5px",
+    borderRadius: "4px",
     marginBottom: "10px",
     whiteSpace: "pre-wrap",
   });

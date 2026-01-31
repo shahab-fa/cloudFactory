@@ -16,6 +16,7 @@ export class FormVisualizer {
       const fieldset = document.createElement("fieldset");
       const legend = document.createElement("legend");
       legend.textContent = field.label || "New Group";
+      fieldset.style.borderRadius = "4px";
       fieldset.appendChild(legend);
 
       field.children.forEach((child) => {
