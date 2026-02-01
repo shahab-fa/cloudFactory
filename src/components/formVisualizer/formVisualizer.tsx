@@ -30,6 +30,8 @@ export class FormVisualizer {
             )
           }
           type={field.type === "number" ? "number" : "text"}
+          min={field.type === "number" ? field.min : undefined}
+          max={field.type === "number" ? field.max : undefined}
         />
       );
     }

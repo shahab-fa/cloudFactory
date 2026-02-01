@@ -68,6 +68,7 @@ export function renderField(
     fieldEl.appendChild(
       CfInput({
         label: "Min",
+        value: field.min?.toString() ?? "",
         onChange: (v) => {
           field.min = v === "" ? undefined : Number(v);
         },
@@ -78,6 +79,7 @@ export function renderField(
     fieldEl.appendChild(
       CfInput({
         label: "Max",
+        value: field.max?.toString() ?? "",
         onChange: (v) => {
           field.max = v === "" ? undefined : Number(v);
         },
