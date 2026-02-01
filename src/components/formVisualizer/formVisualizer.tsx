@@ -1,5 +1,7 @@
 import { Field } from "../inputFieldBuilder/fieldTypes.js";
 import CfInput from "../../shared/ui/CfInput.js";
+import CfButton from "../../shared/ui/CfButton.js";
+import { showImportDialog } from "../dialog/importDialog.js";
 
 export class FormVisualizer {
   private container: HTMLElement;
@@ -8,6 +10,13 @@ export class FormVisualizer {
   constructor(container: HTMLElement, config: Field[]) {
     this.container = container;
     this.config = config;
+    this.render();
+  }
+
+  private async handleImport() {
+    const parsed = await showImportDialog();
+    if (!parsed) return;
+    this.config = parsed;
     this.render();
   }
 
@@ -46,6 +55,12 @@ export class FormVisualizer {
       <div>
         <h2>Preview Panel</h2>
         {this.config.map((field) => this.renderField(field))}
+        <div style={{ marginTop: "12px" }}>
+          <CfButton
+            text="Import Configuration"
+            onClick={() => this.handleImport()}
+          />
+        </div>
       </div>
     );
 

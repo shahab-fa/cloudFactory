@@ -1,5 +1,5 @@
 import { InputFieldBuilder } from "../inputFieldBuilder/inputFieldBuilder.js";
-import { showDialog } from "../dialog/dialog.js";
+import { showDialog } from "../dialog/exportDialog.js";
 import { Field } from "../inputFieldBuilder/fieldTypes.js";
 import { useForm } from "../../hooks/useForm.js";
 import CfButton from "../../shared/ui/CfButton.js";
