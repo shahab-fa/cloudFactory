@@ -1,8 +1,6 @@
 import { createButton } from "../../shared/ui/button.js";
 
 export function showDialog(title: string, text: string) {
-  let dialog: HTMLElement; // must declare first
-
   const close = () => {
     dialog?.parentElement?.removeChild(dialog);
   };
@@ -11,7 +9,7 @@ export function showDialog(title: string, text: string) {
     navigator.clipboard.writeText(text).then(() => alert("Copied!"));
   };
 
-  dialog = (
+  const dialog: HTMLElement = (
     <div
       style={{
         position: "fixed",
@@ -41,7 +39,6 @@ export function showDialog(title: string, text: string) {
         }}
       >
         <h3 style={{ marginBottom: "10px" }}>{title}</h3>
-
         <div
           style={{
             flex: "1",
@@ -55,7 +52,6 @@ export function showDialog(title: string, text: string) {
         >
           {text}
         </div>
-
         <div
           style={{ display: "flex", justifyContent: "flex-end", gap: "10px" }}
         >
@@ -64,7 +60,5 @@ export function showDialog(title: string, text: string) {
       </div>
     </div>
   );
-  console.log("dialog element before append:", dialog);
-  console.log(dialog, dialog.innerHTML);
   document.body.appendChild(dialog);
 }
