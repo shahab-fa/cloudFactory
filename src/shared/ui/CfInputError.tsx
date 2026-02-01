@@ -17,7 +17,6 @@ const CfInputError = ({
   max,
   required = false,
 }: Props) => {
-  console.log("required", required);
   const compute = (v?: string) =>
     message ??
     (onValidate

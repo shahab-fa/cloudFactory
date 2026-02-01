@@ -3,7 +3,7 @@ import CfInputError from "./CfInputError.js";
 interface Props {
   label: string;
   value?: string;
-  onChange: (v: string) => void;
+  onChange?: (v: string) => void;
   type?: string;
   min?: number;
   max?: number;
@@ -57,7 +57,7 @@ const CfInput = ({
   inputEl.addEventListener("input", (e: Event) => {
     const v = (e.target as HTMLInputElement).value;
     updateErrorAndStyle(v);
-    onChange(v);
+    onChange?.(v);
   });
 
   updateErrorAndStyle(inputEl.value);

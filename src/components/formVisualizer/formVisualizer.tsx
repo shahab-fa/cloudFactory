@@ -23,12 +23,6 @@ export class FormVisualizer {
       return (
         <CfInput
           label={field.label || `New ${field.type} field`}
-          onChange={(v) =>
-            console.log(
-              `Field ${field.id} has required${field.required} and changed to`,
-              v,
-            )
-          }
           type={field.type === "number" ? "number" : "text"}
           min={field.type === "number" ? field.min : undefined}
           max={field.type === "number" ? field.max : undefined}
