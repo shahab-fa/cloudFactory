@@ -1,3 +1,4 @@
+<!-- ...existing code... -->
 <!doctype html>
 <html lang="en">
   <head>
@@ -12,6 +13,14 @@
         cursor: pointer;
       }
     </style>
+    <script type="importmap">
+      {
+        "imports": {
+          "src/shared/dom/jsx-runtime": "/dist/src/shared/dom/jsx-runtime.js",
+          "/src/shared/dom/jsx-runtime": "/dist/src/shared/dom/jsx-runtime.js"
+        }
+      }
+    </script>
   </head>
   <body>
     <div id="app">
