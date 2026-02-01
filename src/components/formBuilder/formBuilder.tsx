@@ -8,6 +8,7 @@ export const formBuilderState = useForm<Field[]>();
 
 export class FormBuilder {
   private inputFieldBuilder: InputFieldBuilder;
+  private containerContent: HTMLElement;
 
   constructor(
     private container: HTMLElement,
@@ -19,34 +20,26 @@ export class FormBuilder {
       borderRadius: "4px",
     });
 
-    const header = document.createElement("h2");
-    header.textContent = "Construction Panel";
+    this.containerContent = (
+      <div>
+        <h2>Construction Panel</h2>
+        {(() => {
+          const el = <div style={{ marginTop: "16px" }}></div>;
+          this.inputFieldBuilder = new InputFieldBuilder(el, initialFields);
+          this.inputFieldBuilder.onChange((fields) =>
+            formBuilderState.setState(fields),
+          );
+          return el;
+        })()}
 
-    const inputContainer = document.createElement("div");
-    inputContainer.style.marginTop = "16px";
-
-    this.inputFieldBuilder = new InputFieldBuilder(
-      inputContainer,
-      initialFields,
+        <div style={{ marginTop: "12px", display: "flex", gap: "8px" }}>
+          {createButton("Update Preview", () => this.handleUpdate())}
+          {createButton("Export JSON", () => this.handleExport())}
+        </div>
+      </div>
     );
 
-    this.inputFieldBuilder.onChange((fields) =>
-      formBuilderState.setState(fields),
-    );
-
-    const updateBtn = createButton(
-      "Update Preview",
-      () => this.handleUpdate(),
-      {
-        styles: { marginTop: "12px" },
-      },
-    );
-
-    const exportBtn = createButton("Export JSON", () => this.handleExport(), {
-      styles: { marginTop: "12px", marginLeft: "8px" },
-    });
-
-    this.container.append(header, inputContainer, updateBtn, exportBtn);
+    this.container.appendChild(this.containerContent);
   }
 
   private getFieldsAndSync(): Field[] {
