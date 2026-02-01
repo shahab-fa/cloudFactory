@@ -1,11 +1,13 @@
-export function createButton(
-  text: string,
-  onClick: () => void,
+interface Props {
+  text: string;
+  onClick: () => void;
   options?: {
     className?: string;
     styles?: Partial<CSSStyleDeclaration>;
-  },
-): HTMLButtonElement {
+  };
+}
+
+const CfButton = ({ text, onClick, options }: Props) => {
   return (
     <button
       type="button"
@@ -15,5 +17,7 @@ export function createButton(
     >
       {text}
     </button>
-  ) as HTMLButtonElement;
-}
+  );
+};
+
+export default CfButton;

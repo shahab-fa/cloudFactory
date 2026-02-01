@@ -1,6 +1,7 @@
 import { Field, GroupField } from "./fieldTypes.js";
-import { createButton } from "../../shared/ui/button.js";
-import { labeledInput, labeledCheckbox } from "../../shared/ui/formControl.js";
+import CfButton from "../../shared/ui/CfButton.js";
+import CfCheckbox from "../../shared/ui/CfCheckbox.js";
+import CfInput from "../../shared/ui/CfInput.js";
 
 interface FieldActions {
   moveUp(): void;
@@ -32,10 +33,10 @@ export function renderField(
   typeBadge.textContent = field.type.toUpperCase();
   header.appendChild(typeBadge);
 
-  header.appendChild(createButton("↑", actions.moveUp));
-  header.appendChild(createButton("↓", actions.moveDown));
+  header.appendChild(CfButton({ text: "↑", onClick: actions.moveUp }));
+  header.appendChild(CfButton({ text: "↓", onClick: actions.moveDown }));
 
-  const delBtn = createButton("Delete", actions.delete);
+  const delBtn = CfButton({ text: "Delete", onClick: actions.delete });
   delBtn.style.marginLeft = "auto";
   header.appendChild(delBtn);
 
@@ -43,39 +44,45 @@ export function renderField(
 
   // ---------- Common Fields ----------
   fieldEl.appendChild(
-    labeledInput("Label", field.label, (v) => {
-      field.label = v;
+    CfInput({
+      label: "Label",
+      value: field.label,
+      onChange: (v) => {
+        field.label = v;
+      },
     }),
   );
 
   fieldEl.appendChild(
-    labeledCheckbox("Required", field.required, (v) => {
-      field.required = v;
+    CfCheckbox({
+      label: "Required",
+      checked: field.required || false,
+      onChange: (v) => {
+        field.required = v;
+      },
     }),
   );
 
   // ---------- Number Specific ----------
   if (field.type === "number") {
     fieldEl.appendChild(
-      labeledInput(
-        "Min",
-        field.min?.toString() ?? "",
-        (v) => {
+      CfInput({
+        label: "Min",
+        onChange: (v) => {
           field.min = v === "" ? undefined : Number(v);
         },
-        "number",
-      ),
+        type: "number",
+      }),
     );
 
     fieldEl.appendChild(
-      labeledInput(
-        "Max",
-        field.max?.toString() ?? "",
-        (v) => {
+      CfInput({
+        label: "Max",
+        onChange: (v) => {
           field.max = v === "" ? undefined : Number(v);
         },
-        "number",
-      ),
+        type: "number",
+      }),
     );
   }
 
@@ -84,8 +91,6 @@ export function renderField(
     const childrenWrapper = document.createElement("div");
     childrenWrapper.style.marginLeft = "16px";
     childrenWrapper.style.marginTop = "8px";
-
-    // Delegate child rendering to parent layer
     childrenWrapper.appendChild(renderChildren(field));
 
     fieldEl.appendChild(childrenWrapper);

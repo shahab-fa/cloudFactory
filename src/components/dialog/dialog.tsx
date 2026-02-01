@@ -1,4 +1,4 @@
-import { createButton } from "../../shared/ui/button.js";
+import CfButton from "../../shared/ui/CfButton.js";
 
 export function showDialog(title: string, text: string) {
   const close = () => {
@@ -55,7 +55,10 @@ export function showDialog(title: string, text: string) {
         <div
           style={{ display: "flex", justifyContent: "flex-end", gap: "10px" }}
         >
-          {[createButton("Copy", copy), createButton("Close", close)]}
+          {[
+            <CfButton text="Copy" onClick={copy} />,
+            <CfButton text="Close" onClick={close} />,
+          ]}
         </div>
       </div>
     </div>

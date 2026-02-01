@@ -1,5 +1,5 @@
 import { Field } from "../inputFieldBuilder/fieldTypes.js";
-import { labeledInput } from "../../shared/ui/formControl.js";
+import CfInput from "../../shared/ui/CfInput.js";
 
 export class FormVisualizer {
   private container: HTMLElement;
@@ -20,13 +20,17 @@ export class FormVisualizer {
         </fieldset>
       );
     } else {
-      const type = field.type === "number" ? "number" : "text";
-      const value = "";
-      return labeledInput(
-        field.label || "New Field",
-        value,
-        (v) => console.log(`Field ${field.id} changed to`, v),
-        type,
+      return (
+        <CfInput
+          label={field.label || `New ${field.type} field`}
+          onChange={(v) =>
+            console.log(
+              `Field ${field.id} has required${field.required} and changed to`,
+              v,
+            )
+          }
+          type={field.type === "number" ? "number" : "text"}
+        />
       );
     }
   }

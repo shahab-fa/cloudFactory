@@ -2,7 +2,7 @@ import { InputFieldBuilder } from "../inputFieldBuilder/inputFieldBuilder.js";
 import { showDialog } from "../dialog/dialog.js";
 import { Field } from "../inputFieldBuilder/fieldTypes.js";
 import { useForm } from "../../hooks/useForm.js";
-import { createButton } from "../../shared/ui/button.js";
+import CfButton from "../../shared/ui/CfButton.js";
 
 export const formBuilderState = useForm<Field[]>();
 
@@ -33,8 +33,8 @@ export class FormBuilder {
         })()}
 
         <div style={{ marginTop: "12px", display: "flex", gap: "8px" }}>
-          {createButton("Update Preview", () => this.handleUpdate())}
-          {createButton("Export JSON", () => this.handleExport())}
+          <CfButton text="Update Preview" onClick={() => this.handleUpdate()} />
+          <CfButton text="Export JSON" onClick={() => this.handleExport()} />
         </div>
       </div>
     );

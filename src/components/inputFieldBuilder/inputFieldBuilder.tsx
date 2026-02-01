@@ -2,7 +2,7 @@ import { Field, GroupField } from "./fieldTypes.js";
 import { FieldTree } from "./fieldTree.js";
 import { renderField } from "./renderField.js";
 import { renderFieldList } from "./renderFieldList.js";
-import { createButton } from "../../shared/ui/button.js";
+import CfButton from "../../shared/ui/CfButton.js";
 
 export class InputFieldBuilder {
   private tree: FieldTree;
@@ -80,18 +80,27 @@ export class InputFieldBuilder {
   private createAddButtons(target: Field[]): HTMLElement {
     return (
       <div style={{ marginTop: "8px", display: "flex", gap: "6px" }}>
-        {createButton("+ Text", () => {
-          this.tree.add(target, "text");
-          this.render();
-        })}
-        {createButton("+ Number", () => {
-          this.tree.add(target, "number");
-          this.render();
-        })}
-        {createButton("+ Group", () => {
-          this.tree.add(target, "group");
-          this.render();
-        })}
+        <CfButton
+          text="+ Text"
+          onClick={() => {
+            this.tree.add(target, "text");
+            this.render();
+          }}
+        />
+        <CfButton
+          text="+ Number"
+          onClick={() => {
+            this.tree.add(target, "number");
+            this.render();
+          }}
+        />
+        <CfButton
+          text="+ Group"
+          onClick={() => {
+            this.tree.add(target, "group");
+            this.render();
+          }}
+        />
       </div>
     ) as HTMLElement;
   }
