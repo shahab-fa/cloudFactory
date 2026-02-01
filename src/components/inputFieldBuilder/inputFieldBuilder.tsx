@@ -16,28 +16,23 @@ export class InputFieldBuilder {
     this.render();
   }
 
-  // ---------- Public API ----------
   public getValue(): Field[] {
     return this.tree.getValue();
   }
 
-  // ---------- Subscribe to changes in the field structure ----------
   public onChange(callback: (fields: Field[]) => void) {
     this.onChangeCallbacks.push(callback);
   }
 
-  // ---------- Rendering Root ----------
   private render = () => {
     this.root.innerHTML = "";
 
-    const container = document.createElement("div");
-    container.className = "ifb-root";
-
-    container.appendChild(
-      renderFieldList(this.tree.fields, this.renderFieldBound),
-    );
-
-    container.appendChild(this.createAddButtons(this.tree.fields));
+    const container = (
+      <div className="ifb-root">
+        {renderFieldList(this.tree.fields, this.renderFieldBound)}
+        {this.createAddButtons(this.tree.fields)}
+      </div>
+    ) as HTMLElement;
 
     this.root.appendChild(container);
     this.triggerChange();
@@ -48,12 +43,10 @@ export class InputFieldBuilder {
     this.onChangeCallbacks.forEach((fn) => fn(fields));
   }
 
-  // ---------- Field Renderer Binding ----------
   private renderFieldBound = (
     field: Field,
     siblings: Field[],
     index: number,
-    parent?: GroupField,
   ): HTMLElement => {
     return renderField(
       field,
@@ -74,49 +67,32 @@ export class InputFieldBuilder {
         },
       },
       (group: GroupField) => {
-        const wrapper = document.createElement("div");
-        wrapper.style.marginLeft = "16px";
-        wrapper.style.marginTop = "8px";
-
-        wrapper.appendChild(
-          renderFieldList(group.children, this.renderFieldBound, group),
-        );
-
-        wrapper.appendChild(this.createAddButtons(group.children));
-
-        return wrapper;
+        return (
+          <div style={{ marginLeft: "16px", marginTop: "8px" }}>
+            {renderFieldList(group.children, this.renderFieldBound, group)}
+            {this.createAddButtons(group.children)}
+          </div>
+        ) as HTMLElement;
       },
     );
   };
 
-  // ---------- Add Buttons ----------
   private createAddButtons(target: Field[]): HTMLElement {
-    const wrapper = document.createElement("div");
-    wrapper.style.marginTop = "8px";
-    wrapper.style.display = "flex";
-    wrapper.style.gap = "6px";
-
-    wrapper.appendChild(
-      createButton("+ Text", () => {
-        this.tree.add(target, "text");
-        this.render();
-      }),
-    );
-
-    wrapper.appendChild(
-      createButton("+ Number", () => {
-        this.tree.add(target, "number");
-        this.render();
-      }),
-    );
-
-    wrapper.appendChild(
-      createButton("+ Group", () => {
-        this.tree.add(target, "group");
-        this.render();
-      }),
-    );
-
-    return wrapper;
+    return (
+      <div style={{ marginTop: "8px", display: "flex", gap: "6px" }}>
+        {createButton("+ Text", () => {
+          this.tree.add(target, "text");
+          this.render();
+        })}
+        {createButton("+ Number", () => {
+          this.tree.add(target, "number");
+          this.render();
+        })}
+        {createButton("+ Group", () => {
+          this.tree.add(target, "group");
+          this.render();
+        })}
+      </div>
+    ) as HTMLElement;
   }
 }
